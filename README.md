@@ -22,7 +22,7 @@ No Composer step at runtime: the plugin loads its own classes (`WPMagus\Charm\` 
 | `Admin` | admin-bar offsets for fixed headers, fewer Site Health tests, admin footer with WP version, `WP_ENV` and (with a theme `revision.php`) build date, commit, release |
 | `Content` | clean upload filenames, password-protected content open for editors |
 | `Development` | no Yoast "search engines discouraged" notice outside production, WP Rocket does not write `WP_CACHE` |
-| `Branding` | no WP logo in the admin bar, admin and login styles, the login screen shows the site logo and links home, "Made with ❤ by WPMágus" admin footer |
+| `Branding` | no WP logo in the admin bar, admin and login styles, the login screen shows the WPMágus wordmark (filter `charm_login_logo` to change the image URL) and links home, "Made with ❤ by WPMágus" admin footer |
 | `Credit` | the "website by WPMágus" logo link: `charm_credit()` and `[charm_credit]`, styled with CSS variables |
 | `Environment` | test-system notice: an amber bar on every page, a notice in the admin and on the login screen on every environment that is not `production` (`WP_ENV`, else `WP_ENVIRONMENT_TYPE`; shown too when neither is set). Filters `charm_test_notice` (force on/off), `charm_test_notice_css` |
 | `Transfer` | content export / import between environments (local to staging or production) without a database migration, see below |

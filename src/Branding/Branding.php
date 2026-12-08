@@ -35,8 +35,8 @@ class Branding
     {
         wp_enqueue_style('charm-by-wpmagus/login', CHARM_BY_WPMAGUS_URL.'assets/css/login.css', [], CHARM_BY_WPMAGUS_VERSION);
 
-        $logo = Settings::logoId() ? wp_get_attachment_image_url(Settings::logoId(), 'medium') : '';
-        $logo = $logo ?: CHARM_BY_WPMAGUS_URL.'assets/img/logo.svg';
+        // the WPMágus wordmark: the site logo is usually made for a dark header and barely shows on the light login page
+        $logo = (string) apply_filters('charm_login_logo', CHARM_BY_WPMAGUS_URL.'assets/img/logo.svg');
 
         wp_add_inline_style('charm-by-wpmagus/login', 'body.login h1 a{background-image:url("'.esc_url_raw($logo).'")}');
     }
