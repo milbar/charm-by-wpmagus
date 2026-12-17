@@ -602,7 +602,16 @@ class Importer
         }
         $tmp = wp_tempnam($m['file']);
         file_put_contents($tmp, $bytes);
-        $id = media_handle_sideload(['name' => $m['file'], 'tmp_name' => $tmp], 0, $m['title']);
+        // The image keeps the format it has in the bundle. A site that turns JPEG/PNG into WebP through the
+        // image_editor_output_format filter (the Charm theme does) would otherwise get the original itself converted too,
+        // and a share image (og:image) has to stay a JPEG. Generated sizes then stay in that format as well.
+        $keepFormat = '__return_empty_array';
+        add_filter('image_editor_output_format', $keepFormat, PHP_INT_MAX);
+        try {
+            $id = media_handle_sideload(['name' => $m['file'], 'tmp_name' => $tmp], 0, $m['title']);
+        } finally {
+            remove_filter('image_editor_output_format', $keepFormat, PHP_INT_MAX);
+        }
         if (is_wp_error($id)) {
             @unlink($tmp);
 
